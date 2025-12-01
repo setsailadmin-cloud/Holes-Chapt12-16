@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holes - Chapters 12-16 Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f4e4c1 0%, #e8d4a8 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .header {
+                background: white !important;
+                color: black !important;
+                border: 2px solid #333 !important;
+            }
+            
+            .category {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                page-break-inside: avoid;
+                margin-bottom: 20px !important;
+            }
+            
+            .answer {
+                display: block !important;
+                max-height: none !important;
+            }
+
+            .click-hint {
+                display: none !important;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #d4a574 0%, #c89556 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            font-size: 1.4em;
+            opacity: 0.95;
+            font-weight: normal;
+        }
+
+        .click-hint {
+            text-align: center;
+            color: #8b6f47;
+            font-size: 1em;
+            margin: 25px 0;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .category {
+            margin-bottom: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .category:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #8b6f47 0%, #6b5539 100%);
+            color: white;
+            padding: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .question-item {
+            border-bottom: 1px solid #f0e6d6;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question {
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .question:hover {
+            background-color: #fef8f0;
+            border-left-color: #d4a574;
+        }
+
+        .question.active {
+            background-color: #fff4e6;
+            border-left-color: #c89556;
+        }
+
+        .question-text {
+            font-size: 1.05em;
+            color: #4a3f2f;
+            font-weight: 500;
+        }
+
+        .chapter-tag {
+            display: inline-block;
+            background: #f0e6d6;
+            color: #8b6f47;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background-color: #fef8f0;
+            border-top: 1px solid #f0e6d6;
+        }
+
+        .answer.show {
+            max-height: 800px;
+            padding: 25px;
+        }
+
+        .answer-content {
+            font-style: italic;
+            color: #5a4a3a;
+            line-height: 1.8;
+            background: white;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid #d4a574;
+        }
+
+        .literary-concept {
+            background: linear-gradient(135deg, #fff9f0 0%, #fef4e6 100%);
+            padding: 35px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border: 3px solid #d4a574;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .literary-concept h2 {
+            color: #8b6f47;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .literary-concept h3 {
+            color: #a68a5e;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+
+        .literary-concept p {
+            color: #5a4a3a;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .example-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #c89556;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .example-box strong {
+            color: #8b6f47;
+            font-size: 1.1em;
+        }
+
+        .example-box p {
+            margin-top: 12px;
+            color: #5a4a3a;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            color: #8b6f47;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header h2 {
+                font-size: 1.1em;
+            }
+            
+            .category-header {
+                font-size: 1.2em;
+                padding: 18px;
+            }
+            
+            .question {
+                padding: 15px;
+            }
+
+            .literary-concept {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📖 Holes</h1>
+            <h2>Chapters 12-16 Study Guide</h2>
+        </div>
+
+        <div class="click-hint">
+            🏜️ Click on any question to reveal the answer
+        </div>
+
+        <!-- Reading Comprehension & Plot Details -->
+        <div class="category">
+            <div class="category-header">
+                📚 Reading Comprehension & Plot Details
+            </div>
+            
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">What does Stanley want to do with his life? For what reason does he decide not to mention his dreams to the group?</div>
+                    <span class="chapter-tag">Chapter 12</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Stanley wants to join the FBI. He does not mention his dream because he is in a detention center with boys who have been convicted of crimes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">Stanley is tired of digging holes and wants a day off. Why then does he decide to give X-Ray the gold tube?</div>
+                    <span class="chapter-tag">Chapter 13</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Stanley has promised to give X-Ray anything he might find, so Stanley cannot give the tube to Mr. Sir without breaking his promise. He considers secretly explaining the situation directly to the Warden but rejects the idea. Stanley is afraid of the Warden's cabin, and the Warden might not find the tube interesting anyway. Stanley also thinks that it might be better to have X-Ray on his side than to have a day off.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">Why does X-Ray decide to wait until the next day to show the tube to Mr. Pendanski?</div>
+                    <span class="chapter-tag">Chapter 13</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Stanley suggests that since X-Ray is nearly finished digging his hole, he might get the whole day off instead of just an hour if he waits until tomorrow.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">How does X-Ray reward Stanley for giving him the gold tube?</div>
+                    <span class="chapter-tag">Chapter 13</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        When the water truck comes, Stanley is no longer the last boy in line. X-Ray tells Stanley to move ahead of Zero in the line.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">Describe the Warden. What about the Warden's appearance surprises Stanley? In what other way does the Warden surprise Stanley?</div>
+                    <span class="chapter-tag">Chapter 14</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        She is tall with freckles on her face and arms. She is wearing a black cowboy hat and black cowboy boots studded with turquoise stones. Her fingernails are painted dark red. Stanley is surprised to learn that the Warden is a woman. Stanley is also surprised that the Warden knows him by name since he has never met her before.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">Why does X-Ray refuse to talk to Stanley about the gold tube?</div>
+                    <span class="chapter-tag">Chapter 15</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        The boys believe that the Warden has tiny cameras and listening devices planted around the camp. X-Ray refuses to talk to Stanley about the tube because he is worried that the Warden is listening.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">At the end of the chapter, Stanley looks out across the lake, toward the spot where he found the gold tube. "He dug the hole into his memory." Why does Stanley want to remember where he had been digging?</div>
+                    <span class="chapter-tag">Chapter 15</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Stanley knows that the Warden is searching for something, and he also knows that it was not in X-Ray's hole. He makes a point to remember where he was digging when he found the tube so that perhaps he will be able to go back there on his own to find whatever the Warden is looking for.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Analysis & Development -->
+        <div class="category">
+            <div class="category-header">
+                🧠 Character Analysis & Development
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">Mr. Pendanski asks Zero what he wants to do with his life. Why do you suppose Zero tells Mr. Pendanski, "I like to dig holes"?</div>
+                    <span class="chapter-tag">Chapter 12</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Zero is angry with Mr. Pendanski. Before he asks Zero what he wants to do with his life, Mr. Pendanski says that even Zero is not completely worthless. Mr. Pendanski singles Zero out to illustrate that everyone has something to offer. He may not intend to offend Zero, but Zero hears the comment as an insult.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">What evidence is there that the Warden is a cruel person?</div>
+                    <span class="chapter-tag">Chapter 14</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        She is nasty to Mr. Pendanski in front of the boys. She seems to enjoy wielding her authority over him.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">What evidence is there in this chapter that X-Ray considers Stanley to be a friend?</div>
+                    <span class="chapter-tag">Chapter 16</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        X-Ray comes to Stanley's defense when Squid teases Stanley about the letter he receives from his mother.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Critical Thinking & Theme -->
+        <div class="category">
+            <div class="category-header">
+                💡 Critical Thinking & Theme
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">After digging his second hole, Stanley joins the boys and Mr. Pendanski. They are discussing what the boys might like to do with their lives once they are out of Camp Green Lake. Some of the boys are making fun of Magnet's dream to one day train animals for the movies. Mr. Pendanski says: "I'm not saying it's going to be easy. Nothing in life is easy. But that's no reason to give up. You'll be surprised what you can accomplish if you set your mind to it. After all, you only have one life, so you should try to make the most of it." State a theme for this story based on Mr. Pendanski's comments.</div>
+                    <span class="chapter-tag">Chapter 12</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Answers will vary. Example: Through perseverance and hard work, people can achieve their goals.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">What might the initials, KB, in the etched heart represent?</div>
+                    <span class="chapter-tag">Chapter 13</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Answers will vary. Example: KB could be the initials of the outlaw Kissin' Kate Barlow.
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">What is the significance of the following passage: "The Warden greeted the boys at breakfast the next morning and went with them to the holes. Four dug in the holes, and three tended to the wheelbarrows. 'Glad you're here, X-Ray,' she said to him. 'We need your sharp eyes.'"</div>
+                    <span class="chapter-tag">Chapter 16</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Answers will vary. Example: The Warden may have hidden cameras spying on the boys, so she is aware of X-Ray's vision problems. She might be sarcastic when she refers to his "sharp eyes." It is also possible that the Warden is trying to compliment X-Ray because she thinks he is the boy who found the lipstick container.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Literary Analysis -->
+        <div class="category">
+            <div class="category-header">
+                ✨ Literary Analysis
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">Find an example of a simile in this chapter.</div>
+                    <span class="chapter-tag">Chapter 12</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        Answers may vary. Example: "Now he [Zero] had such a huge smile it almost seemed too big for his face, like the smile on a jack-o-lantern."
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-item">
+                <div class="question" onclick="toggleAnswer(this)">
+                    <div class="question-text">Find an example of an allusion in this chapter. Stanley takes the trouble to explain why he thinks the last part of his mother's letter is funny. Why is Zero unable to understand the humor?</div>
+                    <span class="chapter-tag">Chapter 16</span>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        The reference to the nursery rhyme is an allusion. Zero does not know the nursery rhyme about the old lady who lives in a shoe; therefore, he is unable to understand the humor.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Literary Concept: Symbolism -->
+        <div class="literary-concept">
+            <h2>📖 Literary Concept: Symbolism</h2>
+            
+            <p><strong>What is Symbolism?</strong></p>
+            <p>A symbol is when something in a story stands for something bigger. It's like when you see a heart shape ❤️ - it doesn't just mean the shape, it means love! In books, authors use objects, names, or places to represent important ideas without saying them directly.</p>
+
+            <h3>Why Do Authors Use Symbols?</h3>
+            <p>Authors use symbols to help readers think deeper about the story. Symbols make stories more interesting because readers get to discover hidden meanings, like solving a puzzle! A symbol can mean more than one thing, and you might understand it better as you read more of the story.</p>
+
+            <h3>Symbols in Chapters 12-16:</h3>
+
+            <div class="example-box">
+                <strong>1. The Gold Tube with "KB"</strong>
+                <p><strong>What it is:</strong> A small metal tube (maybe old lipstick) with the letters "KB" carved in a heart.</p>
+                <p><strong>What it means:</strong> This tube is a clue from the past! It shows that something important happened at Camp Green Lake long ago. The "KB" might stand for Kissin' Kate Barlow. When Stanley gives it to X-Ray instead of keeping it, it shows he values friendship more than getting a reward. The tube represents both a mystery from the past AND Stanley's choice to be a good friend.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>2. The Holes</strong>
+                <p><strong>What they are:</strong> Big holes the boys have to dig every day in the hot sun.</p>
+                <p><strong>What they mean:</strong> The holes represent hard work that feels pointless and unfair. They also stand for the Warden's greedy search for treasure. But here's something interesting: when Stanley decides to remember exactly where HE dug and found the tube, the hole becomes something different - it becomes a secret opportunity, not just a punishment!</p>
+            </div>
+
+            <div class="example-box">
+                <strong>3. Zero's Name</strong>
+                <p><strong>What it is:</strong> The nickname everyone calls one of the boys.</p>
+                <p><strong>What it means:</strong> "Zero" means nothing, like the number 0. When people call him Zero, they're saying he's worthless. Mr. Pendanski even says "even Zero is not completely worthless" - which is mean because he's calling Zero worthless! But as we read, we learn Zero is actually smart and loyal. His name symbolizes how unfair it is to judge people and treat them like they don't matter.</p>
+            </div>
+
+            <h3>How to Spot Symbols When You Read:</h3>
+            <p style="margin-bottom: 10px;">Look for things that:</p>
+            <ul style="margin-left: 25px; margin-top: 10px; line-height: 1.9; color: #5a4a3a; font-size: 1.05em;">
+                <li>Show up many times in the story</li>
+                <li>Seem really important to the characters</li>
+                <li>Could mean more than just what they are</li>
+                <li>Connect to big ideas in the story (like friendship, fairness, or survival)</li>
+                <li>Make you feel something when you read about them</li>
+            </ul>
+
+            <div class="example-box" style="margin-top: 25px; border-left-color: #8b6f47;">
+                <strong>💭 Think About This:</strong>
+                <p><strong>The Warden's Red Fingernails and Fancy Boots:</strong> What could these tell us about the Warden? Think about it: she dresses in a special, powerful way. Her red nails and turquoise-studded cowboy boots make her look tough and in charge. What might this symbolize about her personality and power at the camp?</p>
+                <p style="margin-top: 15px;"><strong>Stanley's Memory:</strong> Why does Stanley carefully remember the exact spot where he found the tube? If holes usually mean punishment, what does it mean that Stanley wants to remember his specific hole? Could this show that Stanley is starting to think ahead and plan for himself?</p>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Interactive Study Guide for "Holes" by Louis Sachar</strong></p>
+            <p style="margin-top: 10px;">Chapters 12-16 • Click any question to reveal its answer</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleAnswer(questionElement) {
+            const answer = questionElement.nextElementSibling;
+            const isCurrentlyOpen = answer.classList.contains('show');
+            
+            // Simply toggle the clicked answer without closing others
+            if (isCurrentlyOpen) {
+                answer.classList.remove('show');
+                questionElement.classList.remove('active');
+            } else {
+                answer.classList.add('show');
+                questionElement.classList.add('active');
+            }
+        }
+
+        // Add smooth scrolling effect
+        document.querySelectorAll('.question').forEach(question => {
+            question.addEventListener('click', function() {
+                setTimeout(() => {
+                    this.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'nearest' 
+                    });
+                }, 200);
+            });
+        });
+
+        // Print functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Holes Chapters 12-16 Study Guide loaded successfully');
+        });
+    </script>
+</body>
+</html>
